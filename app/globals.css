@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --boost-green: #00ff41;
+    --boost-lime: #39ff14;
+    --boost-neon: #7fff00;
+    --boost-black: #050505;
+    --boost-dark: #0a0a0a;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-boost-black text-white antialiased;
+  }
+
+  ::selection {
+    @apply bg-boost-green/30 text-white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+
+  .glass-hover {
+    @apply transition-all duration-300 hover:border-boost-green/30 hover:bg-white/10;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-boost-green via-boost-lime to-boost-neon bg-clip-text text-transparent;
+  }
+
+  .glow-green {
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.3), 0 0 40px rgba(0, 255, 65, 0.1);
+  }
+
+  .section-padding {
+    @apply px-4 py-20 sm:px-6 lg:px-8 lg:py-28;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
